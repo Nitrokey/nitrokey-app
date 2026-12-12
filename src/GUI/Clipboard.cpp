@@ -21,32 +21,32 @@
 
 #include "Clipboard.h"
 #include <QApplication>
-#include <QTimer>
 #include <QDateTime>
 #include <QSettings>
+#include <QTimer>
 
-void Clipboard::copyOTP(QString text){
-    QSettings settings;
-    copyToClipboard(text, settings.value("clipboard/OTP_time", 120).toInt());
+void Clipboard::copyOTP(QString text) {
+  QSettings settings;
+  copyToClipboard(text, settings.value("clipboard/OTP_time", 120).toInt());
 }
 
-void Clipboard::copyPWS(QString text){
-    QSettings settings;
-    copyToClipboard(text, settings.value("clipboard/PWS_time", 60).toInt());
+void Clipboard::copyPWS(QString text) {
+  QSettings settings;
+  copyToClipboard(text, settings.value("clipboard/PWS_time", 60).toInt());
 }
 
 void Clipboard::copyToClipboard(QString text, int time) {
   if (text.length() != 0) {
-    lastClipboardTime = QDateTime::currentDateTime().toTime_t() + time - 1;
+    lastClipboardTime = QDateTime::currentSecsSinceEpoch() + time - 1;
     clipboard->setText(text);
     secretInClipboard = text;
   }
-  QTimer::singleShot(time*1000, this, SLOT(checkClipboard_Valid()));
+  QTimer::singleShot(time * 1000, this, SLOT(checkClipboard_Valid()));
 }
 
 #include <core/SecureString.h>
 void Clipboard::checkClipboard_Valid(bool force_clear) {
-  uint64_t currentTime = QDateTime::currentDateTime().toTime_t();
+  uint64_t currentTime = QDateTime::currentSecsSinceEpoch();
 
   if (force_clear || (currentTime >= lastClipboardTime)) {
     if (clipboard->text() == secretInClipboard) {
@@ -56,10 +56,6 @@ void Clipboard::checkClipboard_Valid(bool force_clear) {
   }
 }
 
-Clipboard::Clipboard(QObject *parent) : QObject(parent) {
-  clipboard = QApplication::clipboard();
-}
+Clipboard::Clipboard(QObject *parent) : QObject(parent) { clipboard = QApplication::clipboard(); }
 
-Clipboard::~Clipboard() {
-  checkClipboard_Valid(true);
-}
+Clipboard::~Clipboard() { checkClipboard_Valid(true); }

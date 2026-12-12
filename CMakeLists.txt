@@ -41,11 +41,7 @@ ADD_DEFINITIONS(-DCMAKE_CXX_FLAGS="${CMAKE_CXX_FLAGS}")
 
 
 # QT configuration
-FIND_PACKAGE(Qt5Core REQUIRED)
-FIND_PACKAGE(Qt5Gui REQUIRED)
-FIND_PACKAGE(Qt5Widgets REQUIRED)
-FIND_PACKAGE(Qt5Svg REQUIRED)
-FIND_PACKAGE(Qt5Concurrent REQUIRED)
+FIND_PACKAGE(Qt6 REQUIRED COMPONENTS Core Gui Widgets SvgWidgets Concurrent LinguistTools)
 
 
 # add git version info
@@ -91,10 +87,9 @@ SET(qrc_files
 # remember to add new translations files there
 IF (UNIX AND NOT APPLE)
 	ADD_SUBDIRECTORY(i18n)
-	find_package(Qt5LinguistTools)
 	file(GLOB i18n_files "i18n/*.ts")
-	qt5_create_translation(i18n_resources ${SRCUIDIR} ${i18n_files})
-	qt5_add_translation(TRANSLATION_QM ${i18n_files})
+	qt_create_translation(i18n_resources ${SRCUIDIR} ${i18n_files})
+	qt_add_translation(TRANSLATION_QM ${i18n_files})
 ENDIF()
 
 IF (WIN32)
@@ -217,7 +212,7 @@ INSTALL(TARGETS nitrokey-app DESTINATION ${CMAKE_INSTALL_BINDIR})
 TARGET_LINK_LIBRARIES(nitrokey-app
   ${EXTRA_LIBS}
 #  ${platform_specific_libs}
-  Qt5::Widgets Qt5::Core Qt5::Gui Qt5::Svg Qt5::Concurrent
+  Qt::Widgets Qt::Core Qt::Gui Qt::Svg Qt::Concurrent
 )
 
 # first try to find libnitrokey via pkg-config

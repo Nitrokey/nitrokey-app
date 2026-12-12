@@ -19,32 +19,31 @@
  * SPDX-License-Identifier: GPL-3.0
  */
 
-#include "nitrokey-applet.h"
-#include <QMessageBox>
-#include <QGridLayout>
-#include <QApplication>
 #include "ManageWindow.h"
+#include "nitrokey-applet.h"
+
+#include <QApplication>
+#include <QGridLayout>
+#include <QMessageBox>
 
 void ManageWindow::bringToFocus(QWidget *w) {
 
-//    for ( QWindow* appWindow : qApp->allWindows() )
-//    {
-//      appWindow->show(); //bring window to top on OSX
-//      appWindow->raise(); //bring window from minimized state on OSX
+  //    for ( QWindow* appWindow : qApp->allWindows() )
+  //    {
+  //      appWindow->show(); //bring window to top on OSX
+  //      appWindow->raise(); //bring window from minimized state on OSX
 
-//      appWindow->requestActivate(); //bring window to front/unminimize on windows
-//    }
+  //      appWindow->requestActivate(); //bring window to front/unminimize on windows
+  //    }
 
-  w->setWindowState( (w->windowState() & ~Qt::WindowState::WindowMinimized) | Qt::WindowActive);
+  w->setWindowState((w->windowState() & ~Qt::WindowState::WindowMinimized) | Qt::WindowActive);
   w->show();
   w->raise();
   w->activateWindow();
   w->raise();
 }
 
-#include <QDesktopWidget>
-
-void ManageWindow::moveToCenter(QWidget */*widget*/) {
-//  widget->adjustSize();
-//  widget->move(QApplication::desktop()->screen()->rect().center() - widget->rect().center());
+void ManageWindow::moveToCenter(QWidget * /*widget*/) {
+  //  widget->adjustSize();
+  //  widget->move(QApplication::desktop()->screen()->rect().center() - widget->rect().center());
 }

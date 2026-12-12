@@ -24,20 +24,18 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-
+#include "GUI/Authentication.h"
+#include "GUI/Clipboard.h"
+#include "GUI/Tray.h"
+#include "hotpslot.h"
+#include "stick20debugdialog.h"
+#include "stick20responsedialog.h"
 #include <QMainWindow>
-#include <QValidator>
 #include <QMutex>
+#include <QValidator>
+#include <atomic>
 #include <climits>
 #include <src/GUI/StorageActions.h>
-#include "hotpslot.h"
-#include "GUI/Tray.h"
-#include "GUI/Clipboard.h"
-#include "GUI/Authentication.h"
-#include "stick20responsedialog.h"
-#include "stick20debugdialog.h"
-#include <atomic>
-
 
 namespace Ui {
 class MainWindow;
@@ -45,15 +43,13 @@ class MainWindow;
 
 class Tray;
 
-enum class ConnectionState{
-  disconnected, connected, long_operation
-};
+enum class ConnectionState { disconnected, connected, long_operation };
 
 class MainWindow : public QMainWindow {
   Q_OBJECT
 
-public :
-    explicit MainWindow(QWidget *parent = 0);
+public:
+  explicit MainWindow(QWidget *parent = 0);
   virtual ~MainWindow();
 
 protected:
@@ -82,12 +78,10 @@ private:
   void startDebug();
   QTimer *keepDeviceOnlineTimer;
 
-
   bool PWS_Access = false;
   const int PWS_CreatePWSize = 20;
 
   bool set_initial_time;
-
 
   QString DebugText;
 
@@ -98,7 +92,7 @@ private:
   void generateTOTPConfig(OTPSlot *slot);
   void generateAllConfigs();
 
-//  void refreshStick20StatusData();
+  //  void refreshStick20StatusData();
   void translateDeviceStatusToUserMessage(const int getStatus);
 
 public slots:
@@ -186,7 +180,6 @@ private slots:
   void on_PWS_EditLoginName_textChanged(const QString &arg1);
   void on_PWS_EditPassword_textChanged(const QString &arg1);
 
-
   void on_btn_writeSettings_clicked();
 
   void on_btn_select_debug_file_path_clicked();
@@ -208,7 +201,7 @@ public:
   unsigned int get_supported_secret_length_base32() const;
   unsigned int get_supported_secret_length_hex() const;
 
-  std::atomic_bool long_operation_in_progress {false};
+  std::atomic_bool long_operation_in_progress{false};
   std::shared_ptr<Stick20ResponseDialog> progress_window;
 
   void PWS_set_controls_enabled(bool enabled) const;
@@ -240,7 +233,6 @@ private:
   void make_UI_enabled(bool enabled);
 
   void check_libnitrokey_version();
-
 };
 
 quint32 get_random();
@@ -251,9 +243,8 @@ private:
   int field_max_length;
   Q_DISABLE_COPY(utf8FieldLengthValidator);
 
-
 public:
-  explicit utf8FieldLengthValidator(QObject *parent = 0);
+  explicit utf8FieldLengthValidator(QObject *parent = 0) : QValidator(parent) {};
   explicit utf8FieldLengthValidator(int _field_max_length, QObject *parent = 0)
       : QValidator(parent), field_max_length(_field_max_length) {}
   virtual State validate(QString &input, int &) const {
