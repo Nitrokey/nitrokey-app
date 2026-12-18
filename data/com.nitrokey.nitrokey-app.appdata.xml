@@ -27,7 +27,7 @@
          <modalias>usb:v20A0p4109d*</modalias> <!-- Nitrokey Storage -->
 	</provides>
   <content_rating type="oars-1.1"/>
-  <launchable type="desktop-id">nitrokey-app.desktop</launchable>
+  <launchable type="desktop-id">com.nitrokey.nitrokey-app.desktop</launchable>
   <url type="homepage">https://www.nitrokey.com/</url>
   <url type="bugtracker">https://github.com/Nitrokey/nitrokey-app/issues</url>
   <url type="faq">https://www.nitrokey.com/documentation/frequently-asked-questions</url>

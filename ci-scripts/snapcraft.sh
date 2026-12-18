@@ -17,7 +17,7 @@ pushd ${NITROKEY_APP_BUILD_ARTIFACT_VERSION}
 
 mkdir -p snap/gui/
 ln -s ../../images/icon/nitrokey-app-icon-vector.svg snap/gui/icon.svg
-ln -s ../../data/nitrokey-app.desktop snap/gui/nitrokey-app.desktop
+ln -s ../../data/com.nitrokey.nitrokey-app.desktop snap/gui/nitrokey-app.desktop
 
 case "${CI_PIPELINE_SOURCE}" in
   web)

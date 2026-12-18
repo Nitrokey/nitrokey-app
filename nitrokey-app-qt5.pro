@@ -11,10 +11,12 @@ isEmpty(PREFIX) {
 
 target.path = $$PREFIX/bin
 desktop.path = $$PREFIX/share/applications
-desktop.files = data/nitrokey-app.desktop
+desktop.files = data/com.nitrokey.nitrokey-app.desktop
+metainfo.path = $$PREFIX/share/metainfo
+metainfo.files = data/com.nitrokey.nitrokey-app.appdata.xml
 icons.files = data/icons/*
 icons.path = $$PREFIX/share/icons/
-INSTALLS = target desktop icons
+INSTALLS = target desktop metainfo icons
 
 sources.files = qss
 

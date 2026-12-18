@@ -23,7 +23,7 @@ popd
 
 ## prepare image
 EXTRAPLUGS=imageformats,iconengines,platforms,platformthemes
-/linuxdeployqt-x86_64.AppImage --appimage-extract-and-run ${APPDIR}/usr/share/applications/nitrokey-app.desktop -bundle-non-qt-libs -extra-plugins=${EXTRAPLUGS}
+/linuxdeployqt-x86_64.AppImage --appimage-extract-and-run ${APPDIR}/usr/share/applications/com.nitrokey.nitrokey-app.desktop -bundle-non-qt-libs -extra-plugins=${EXTRAPLUGS}
 
 ## Manually invoke appimagetool so that libstdc++ gets bundled and the modified AppRun stays intact
 /appimagetool-x86_64.AppImage --appimage-extract-and-run -g ${APPDIR} ${OUTDIR}/${OUTNAME}

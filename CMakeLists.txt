@@ -144,7 +144,7 @@ IF(NOT WIN32)
   )
 
   install(FILES
-    ${CMAKE_SOURCE_DIR}/data/nitrokey-app.desktop
+    ${CMAKE_SOURCE_DIR}/data/com.nitrokey.nitrokey-app.desktop
     DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/applications
   )
 
